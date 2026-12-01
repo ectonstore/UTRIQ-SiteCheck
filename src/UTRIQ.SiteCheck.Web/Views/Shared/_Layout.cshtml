@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="@UiText.Lang" dir="@UiText.Dir" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c1630" />
+  <meta name="description" content="UTRIQ SiteCheck - free and open-source technical SEO checks" />
+  <title>@(ViewData["Title"] ?? "UTRIQ SiteCheck") · UTRIQ SiteCheck</title>
+  <link rel="stylesheet" href="~/css/tailwind.generated.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+  <script defer src="~/js/site.js" asp-append-version="true"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" asp-controller="Home" asp-action="Index" aria-label="UTRIQ SiteCheck">
+          <span class="brand-symbol" aria-hidden="true">U<span>·</span></span>
+          <span class="brand-name"><strong>UTRIQ</strong><small>SiteCheck</small></span>
+        </a>
+        <nav class="top-nav" aria-label="Navigation">
+          <a asp-controller="Home" asp-action="Index">@UiText.T("Dashboard")</a>
+        </nav>
+        <div class="header-actions">
+          <a class="language-switch" asp-controller="Home" asp-action="Language"
+             asp-route-lang="@(UiText.IsArabic ? "en-US" : "ar-SA")"
+             asp-route-returnUrl="@Context.Request.Path">@(UiText.IsArabic ? "English" : "العربية")</a>
+          <button type="button" class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Light / dark mode">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15.5A8 8 0 0 1 8.5 4 8 8 0 1 0 20 15.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="container content">@RenderBody()</main>
+    <footer class="site-footer"><div class="container footer-row"><span>© 2026 UTRIQ SiteCheck</span><span>@UiText.T("Footer")</span></div></footer>
+  </div>
+</body>
+</html>

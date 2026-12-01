@@ -1,0 +1,59 @@
+@model ScanReport
+@{
+    ViewData["Title"] = UiText.T("Results");
+    var critical = Model.Issues.Count(x => x.Severity == IssueSeverity.Critical);
+    var warning = Model.Issues.Count(x => x.Severity == IssueSeverity.Warning);
+    var info = Model.Issues.Count(x => x.Severity == IssueSeverity.Info);
+}
+<section class="result-header">
+  <div class="eyebrow"><span class="pulse-dot"></span>UTRIQ / SITE REPORT</div>
+  <div class="result-heading"><div><h1>@UiText.T("Results")</h1><p>@UiText.T("ResultsSub")</p><div class="result-url" dir="ltr">@Model.FinalUrl</div></div>
+  <div class="result-actions flex flex-wrap"><a class="button button-secondary" asp-controller="Home" asp-action="Index">@UiText.T("NewScan")</a><a class="button button-primary" asp-action="ExportHtml" asp-route-id="@Model.Id">@UiText.T("DownloadHtml")</a><a class="button button-outline" asp-action="ExportJson" asp-route-id="@Model.Id">@UiText.T("DownloadJson")</a></div></div>
+</section>
+<div class="results-overview">
+  <div class="stat-card stat-total"><span>@UiText.T("Findings")</span><strong>@Model.Issues.Count</strong><small>@Model.ScannedAtUtc.ToLocalTime().ToString("g")</small></div>
+  <div class="stat-card stat-critical"><span>@UiText.T("Critical")</span><strong>@critical</strong><small>● &nbsp; PRIORITY 01</small></div>
+  <div class="stat-card stat-warning"><span>@UiText.T("Warning")</span><strong>@warning</strong><small>● &nbsp; PRIORITY 02</small></div>
+  <div class="stat-card stat-info"><span>@UiText.T("Info")</span><strong>@info</strong><small>● &nbsp; PRIORITY 03</small></div>
+</div>
+<section class="report-section">
+  <div class="section-heading"><div><div class="section-eyebrow">AUDIT FINDINGS</div><h2>@UiText.T("Findings")</h2></div></div>
+  <div class="filter-row" role="group" aria-label="Filter by severity">
+    <button class="filter is-active" type="button" data-severity="all">@UiText.T("All") <span>@Model.Issues.Count</span></button>
+    <button class="filter" type="button" data-severity="critical">@UiText.T("Critical") <span>@critical</span></button>
+    <button class="filter" type="button" data-severity="warning">@UiText.T("Warning") <span>@warning</span></button>
+    <button class="filter" type="button" data-severity="info">@UiText.T("Info") <span>@info</span></button>
+  </div>
+  <div class="findings-list" id="findingsList">
+    @foreach (var issue in Model.Issues.OrderBy(x => x.Severity))
+    {
+      <article class="finding" data-severity="@issue.Severity.ToString().ToLowerInvariant()">
+        <div class="finding-icon severity-@issue.Severity.ToString().ToLowerInvariant()">!</div>
+        <div class="finding-body"><div class="finding-top"><span class="finding-code">@issue.Code</span><span class="severity-tag tag-@issue.Severity.ToString().ToLowerInvariant()">@UiText.Severity(issue.Severity)</span></div><h3>@UiText.IssueSummary(issue)</h3>
+        <div class="finding-detail"><strong>@UiText.T("Impact")</strong><p>@UiText.IssueImpact(issue)</p></div>
+        <div class="finding-detail"><strong>@UiText.T("Recommendations")</strong><p>@UiText.IssueFix(issue)</p></div></div>
+      </article>
+    }
+  </div>
+  <p class="hidden muted" id="noFindings">@UiText.T("None")</p>
+</section>
+<section class="report-section technical-section">
+  <div class="section-heading"><div><div class="section-eyebrow">PAGE SIGNALS</div><h2>@UiText.T("ViewDetails")</h2></div></div>
+  <div class="technical-grid">
+    <div class="technical-card"><span>@UiText.T("HttpStatus")</span><strong>@Model.HttpStatus</strong></div>
+    <div class="technical-card"><span>@UiText.T("ResponseTime")</span><strong>@Model.ResponseTimeMs ms</strong></div>
+    <div class="technical-card"><span>@UiText.T("InternalLinks")</span><strong>@Model.InternalLinks</strong></div>
+    <div class="technical-card"><span>@UiText.T("ExternalLinks")</span><strong>@Model.ExternalLinks</strong></div>
+    <div class="technical-card"><span>@UiText.T("Images")</span><strong>@Model.ImageCount</strong><small>@UiText.T("WithoutAlt"): @Model.ImagesWithoutAlt</small></div>
+    <div class="technical-card"><span>@UiText.T("JsonLd")</span><strong>@Model.JsonLdBlocks</strong></div>
+    <div class="technical-card"><span>@UiText.T("OgTags")</span><strong>@Model.OpenGraphTags</strong></div>
+    <div class="technical-card"><span>@UiText.T("Noindex")</span><strong>@(Model.Noindex ? UiText.T("Yes") : UiText.T("No"))</strong></div>
+  </div>
+  <div class="detail-table"><div><span>@UiText.T("Title")</span><p>@(Model.Title ?? UiText.T("NotSet"))</p></div><div><span>@UiText.T("Description")</span><p>@(Model.MetaDescription ?? UiText.T("NotSet"))</p></div><div><span>@UiText.T("Canonical")</span><p dir="ltr">@(Model.CanonicalUrl ?? UiText.T("NotSet"))</p></div>
+  <div><span>@UiText.T("RobotsFound")</span><p>@(Model.RobotsTxtFound ? UiText.T("Yes") : UiText.T("No"))</p></div><div><span>@UiText.T("SitemapFound")</span><p>@(Model.SitemapFound ? UiText.T("Yes") : UiText.T("No"))</p></div></div>
+  <div class="heading-outline"><h3>@UiText.T("Headings") (@Model.Headings.Count)</h3>
+    @foreach (var heading in Model.Headings)
+    { <div class="heading-line" data-level="@heading.Level"><span>H@heading.Level</span><p>@heading.Text</p></div> }
+  </div>
+  <p class="disclaimer">@UiText.T("Disclaimer")</p>
+</section>

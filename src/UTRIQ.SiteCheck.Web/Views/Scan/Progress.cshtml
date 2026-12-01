@@ -1,0 +1,19 @@
+@model ScanEntry
+@{
+    ViewData["Title"] = UiText.T("ProgressTitle");
+}
+<section class="progress-page" id="progressMonitor"
+         data-state="@Model.State.ToString().ToLowerInvariant()"
+         data-status-url="@Url.Action("Status", "Scan", new { id = Model.Id })"
+         data-results-url="@Url.Action("Result", "Scan", new { id = Model.Id })">
+  <div class="progress-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-center">⌁</div></div>
+  <div class="eyebrow"><span class="pulse-dot"></span>UTRIQ SITE CHECK</div>
+  <h1>@UiText.T("ProgressTitle")</h1>
+  <p>@UiText.T("ProgressDesc")</p>
+  <div class="progress-track" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-state" id="progressState" aria-live="polite">@UiText.State(Model.State)</div>
+  <div class="progress-url" dir="ltr">@Model.Url</div>
+  <p class="muted" id="progressHint">@UiText.T("ProgressHint")</p>
+  <a class="button button-primary hidden" id="openResults" href="@Url.Action("Result", "Scan", new { id = Model.Id })">@UiText.T("OpenResults")</a>
+  <a class="button button-secondary" asp-controller="Home" asp-action="Index">@UiText.T("NewScan")</a>
+</section>

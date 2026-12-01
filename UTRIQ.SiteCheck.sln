@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTRIQ.SiteCheck.Core", "src\UTRIQ.SiteCheck.Core\UTRIQ.SiteCheck.Core.csproj", "{559BEA89-0D13-51F5-BFC4-483175C54AB2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTRIQ.SiteCheck.Analysis", "src\UTRIQ.SiteCheck.Analysis\UTRIQ.SiteCheck.Analysis.csproj", "{71FEDAF2-E3BC-564D-9A61-FC9D339ED69F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTRIQ.SiteCheck.Infrastructure", "src\UTRIQ.SiteCheck.Infrastructure\UTRIQ.SiteCheck.Infrastructure.csproj", "{52902BF8-AE29-5FE2-B921-6EFE3486058D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTRIQ.SiteCheck.Web", "src\UTRIQ.SiteCheck.Web\UTRIQ.SiteCheck.Web.csproj", "{315A4E63-9814-571E-9C0C-EF45498E8BFF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTRIQ.SiteCheck.UnitTests", "tests\UTRIQ.SiteCheck.UnitTests\UTRIQ.SiteCheck.UnitTests.csproj", "{4C9482E9-E0ED-5177-9C41-48FCEC687CBF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTRIQ.SiteCheck.IntegrationTests", "tests\UTRIQ.SiteCheck.IntegrationTests\UTRIQ.SiteCheck.IntegrationTests.csproj", "{4F866887-2FE4-5B71-BD4C-81D82705B9FD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{559BEA89-0D13-51F5-BFC4-483175C54AB2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{559BEA89-0D13-51F5-BFC4-483175C54AB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{559BEA89-0D13-51F5-BFC4-483175C54AB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{559BEA89-0D13-51F5-BFC4-483175C54AB2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71FEDAF2-E3BC-564D-9A61-FC9D339ED69F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71FEDAF2-E3BC-564D-9A61-FC9D339ED69F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71FEDAF2-E3BC-564D-9A61-FC9D339ED69F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71FEDAF2-E3BC-564D-9A61-FC9D339ED69F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52902BF8-AE29-5FE2-B921-6EFE3486058D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52902BF8-AE29-5FE2-B921-6EFE3486058D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52902BF8-AE29-5FE2-B921-6EFE3486058D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52902BF8-AE29-5FE2-B921-6EFE3486058D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{315A4E63-9814-571E-9C0C-EF45498E8BFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{315A4E63-9814-571E-9C0C-EF45498E8BFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{315A4E63-9814-571E-9C0C-EF45498E8BFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{315A4E63-9814-571E-9C0C-EF45498E8BFF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C9482E9-E0ED-5177-9C41-48FCEC687CBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C9482E9-E0ED-5177-9C41-48FCEC687CBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C9482E9-E0ED-5177-9C41-48FCEC687CBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C9482E9-E0ED-5177-9C41-48FCEC687CBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F866887-2FE4-5B71-BD4C-81D82705B9FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F866887-2FE4-5B71-BD4C-81D82705B9FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F866887-2FE4-5B71-BD4C-81D82705B9FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F866887-2FE4-5B71-BD4C-81D82705B9FD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

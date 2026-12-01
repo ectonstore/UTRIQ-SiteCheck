@@ -1,0 +1,10 @@
+{
+  "name": "utriq-sitecheck-ui",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "css:build": "tailwindcss -i ./src/UTRIQ.SiteCheck.Web/Styles/input.css -o ./src/UTRIQ.SiteCheck.Web/wwwroot/css/tailwind.generated.css --minify",
+    "css:watch": "tailwindcss -i ./src/UTRIQ.SiteCheck.Web/Styles/input.css -o ./src/UTRIQ.SiteCheck.Web/wwwroot/css/tailwind.generated.css --watch"
+  },
+  "devDependencies": { "tailwindcss": "3.4.17" }
+}

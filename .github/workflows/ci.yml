@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build Tailwind utilities
+        run: |
+          npm install --no-audit --no-fund
+          npm run css:build
+      - name: Restore
+        run: dotnet restore UTRIQ.SiteCheck.sln
+      - name: Build
+        run: dotnet build UTRIQ.SiteCheck.sln --configuration Release --no-restore
+      - name: Test
+        run: dotnet test UTRIQ.SiteCheck.sln --configuration Release --no-build --logger "console;verbosity=normal"

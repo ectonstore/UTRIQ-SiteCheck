@@ -1,0 +1,61 @@
+@model IReadOnlyList<ScanEntry>
+@{
+    ViewData["Title"] = UiText.T("Dashboard");
+}
+<section class="hero w-full">
+  <div class="hero-content">
+    <div class="eyebrow"><span class="pulse-dot"></span>@UiText.T("HeroBadge")</div>
+    <h1>@UiText.T("HeroTitle")</h1>
+    <p class="lead max-w-full">@UiText.T("HeroDesc")</p>
+    <form class="scan-form" asp-controller="Scan" asp-action="Start" method="post">
+      @Html.AntiForgeryToken()
+      <label for="scanUrl">@UiText.T("InputLabel")</label>
+      <div class="form-row">
+        <div class="input-wrap"><span class="input-globe">◎</span>
+          <input id="scanUrl" name="Url" type="url" required maxlength="2048"
+                 autocomplete="url" inputmode="url" dir="ltr"
+                 placeholder="https://example.com" aria-describedby="urlHelp" />
+        </div>
+        <button class="button button-primary" type="submit">@UiText.T("ScanNow") <span aria-hidden="true">↗</span></button>
+      </div>
+      <p id="urlHelp" class="form-help">@UiText.T("Privacy")</p>
+      @if (TempData["ScanError"] is string error)
+      {
+        <div role="alert" class="alert-error">@error</div>
+      }
+    </form>
+    <div class="hero-metrics"><div><strong>01</strong><span>@UiText.T("MetricOne")</span></div><div><strong>02</strong><span>@UiText.T("MetricTwo")</span></div><div><strong>03</strong><span>@UiText.T("MetricThree")</span></div></div>
+  </div>
+  <aside class="hero-visual" aria-hidden="true">
+    <div class="mock-browser"><div class="mock-top"><i></i><i></i><i></i><span>sitecheck / overview</span></div>
+      <div class="mock-body"><div class="mock-kicker">SITE HEALTH REPORT</div><div class="mock-title">Technical SEO</div><div class="mock-pills"><b></b><b></b><b></b></div>
+      <div class="mock-chart"><div class="bar-1"></div><div class="bar-2"></div><div class="bar-3"></div><div class="bar-4"></div><div class="bar-5"></div><div class="bar-6"></div><div class="bar-7"></div></div>
+      <div class="mock-rows"><span></span><span></span><span></span></div></div>
+    </div><div class="visual-note">SECURE · LOCAL · OPEN SOURCE</div>
+  </aside>
+</section>
+<section class="features w-full" aria-label="Features">
+  <div class="feature"><div class="feature-icon">⌁</div><strong>@UiText.T("MetricOne")</strong><small>Title · H1–H6 · Canonical · JSON-LD</small></div>
+  <div class="feature"><div class="feature-icon">◈</div><strong>@UiText.T("MetricTwo")</strong><small>Robots · Noindex · Sitemap</small></div>
+  <div class="feature"><div class="feature-icon">↧</div><strong>@UiText.T("MetricThree")</strong><small>HTML · JSON</small></div>
+  <div class="feature"><div class="feature-icon">◇</div><strong>@UiText.T("MetricFour")</strong><small>SSRF · Timeouts · Limits</small></div>
+</section>
+<section class="history-section">
+  <div class="section-heading"><div><div class="section-eyebrow">LOCAL ACTIVITY</div><h2>@UiText.T("History")</h2><p>@UiText.T("HistoryDesc")</p></div><span class="count-bubble">@Model.Count</span></div>
+  <div class="table-card">
+    @if (Model.Count == 0)
+    {
+      <div class="empty-state"><span class="empty-symbol">◌</span><p>@UiText.T("Empty")</p></div>
+    }
+    else
+    {
+      <div class="table-scroll"><table><thead><tr><th>@UiText.T("Page")</th><th>@UiText.T("Time")</th><th>@UiText.T("Status")</th><th>@UiText.T("Action")</th></tr></thead><tbody>
+      @foreach (var scan in Model)
+      {
+        <tr><td class="url-cell" dir="ltr">@scan.Url</td><td>@scan.CreatedAtUtc.ToLocalTime().ToString("g")</td><td><span class="state state-@scan.State.ToString().ToLowerInvariant()">@UiText.State(scan.State)</span></td>
+        <td><a class="text-link" asp-controller="Scan" asp-action="@(scan.State == ScanState.Completed ? "Result" : "Progress")" asp-route-id="@scan.Id">@UiText.T("Action")</a></td></tr>
+      }
+      </tbody></table></div>
+    }
+  </div>
+</section>

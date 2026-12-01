@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><UserSecretsId>utriq-sitecheck-local</UserSecretsId></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../UTRIQ.SiteCheck.Core/UTRIQ.SiteCheck.Core.csproj" />
+    <ProjectReference Include="../UTRIQ.SiteCheck.Analysis/UTRIQ.SiteCheck.Analysis.csproj" />
+    <ProjectReference Include="../UTRIQ.SiteCheck.Infrastructure/UTRIQ.SiteCheck.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
